@@ -369,6 +369,7 @@ main { position: relative; z-index: 2; }
 .bpm b { font: 500 1.9rem/1 var(--mono); letter-spacing: -.03em; margin-right: .35rem; font-variant-numeric: tabular-nums; }
 
 .beats { margin: 0 0 2rem; font: 400 clamp(1.6rem, 1.15rem + 1.8vw, 3rem)/1.14 var(--serif); color: var(--fg); }
+.col .beats { max-width: none; }
 .beats strong { font-style: italic; font-weight: 700; color: var(--accent); text-shadow: 0 0 24px rgba(255, 45, 149, .6); }
 
 .encore { display: grid; gap: .05rem; margin: 2.2rem 0 0; }

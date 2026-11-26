@@ -1,11 +1,13 @@
 # BLOW — une odyssée blanche
 
+**En ligne : [djangomagicdev.github.io/blow](https://djangomagicdev.github.io/blow/)**
+
 Une œuvre web interactive en six actes sur la cocaïne : de la feuille andine au cristal, de la fête à la descente. Elle ne fait ni l'apologie de la drogue, ni la morale.
 
 Une seule nuée d'environ 14 000 grains de poudre (WebGL) prend une forme différente à chaque acte, pendant qu'un cœur synthétique (Web Audio) bat avec elle.
 
 | Acte | Forme | Ce qui se passe |
-|---|---|---|
+| --- | --- | --- |
 | 0 · Prologue | le mot **BLOW** posé sur un miroir noir | la souris souffle sur la poudre, un clic la disperse |
 | I · La feuille | une feuille d'*Erythroxylum coca*, avec ses deux nervures en arc | huit mille ans d'histoire andine |
 | II · L'alchimie | un cristal hexagonal qui pousse depuis son centre | 1860 → 1961, de Niemann à l'ONU |
