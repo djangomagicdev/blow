@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr" class="no-js" data-scene="title">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BLOW — une odyssée blanche</title>
+  <meta name="description" content="BLOW, une œuvre interactive en six actes sur la cocaïne : de la feuille andine au cristal, de la fête à la descente. WebGL, Web Audio, fait main.">
+  <meta name="theme-color" content="#050506">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BLOW — une odyssée blanche">
+  <meta property="og:description" content="De la feuille à la poudre, de la fête à la descente. Une œuvre interactive en six actes.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&family=Monoton&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+</head>
+<body class="locked">
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <!-- ─────────────── Seuil ─────────────── -->
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-label="BLOW — entrée">
+    <p class="gate-corner gate-corner--tl mono">N° 00</p>
+    <p class="gate-corner gate-corner--tr mono">œuvre interactive</p>
+    <p class="gate-corner gate-corner--bl mono">six actes · six minutes</p>
+    <p class="gate-corner gate-corner--br mono">webgl · web audio</p>
+    <div class="gate-inner">
+      <p class="gate-title" aria-hidden="true">BLOW</p>
+      <p class="gate-sub"><em>une odyssée blanche</em></p>
+      <div class="gate-actions">
+        <button class="btn" type="button" data-enter="sound" disabled>Entrer avec le son</button>
+        <button class="btn btn--ghost" type="button" data-enter="silent" disabled>Entrer en silence</button>
+      </div>
+      <p class="gate-warn mono">Œuvre artistique sur la cocaïne — ni apologie, ni sermon.<br>Contient des animations et du son.</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="mark" href="#top" aria-label="BLOW, retour au début">BLOW</a>
+    <p class="status mono" id="status" aria-live="polite">Prologue</p>
+    <button class="sound mono" id="sound" type="button" aria-pressed="false" aria-label="Activer ou couper le son">
+      <span>son</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i>
+    </button>
+  </header>
+
+  <nav class="acts" aria-label="Actes">
+    <a href="#top" data-act="title"><span>Prologue</span><b>0</b></a>
+    <a href="#feuille" data-act="leaf"><span>La feuille</span><b>I</b></a>
+    <a href="#alchimie" data-act="crystal"><span>L’alchimie</span><b>II</b></a>
+    <a href="#fete" data-act="party"><span>La fête</span><b>III</b></a>
+    <a href="#route" data-act="route"><span>La route</span><b>IV</b></a>
+    <a href="#descente" data-act="fall"><span>La descente</span><b>V</b></a>
+    <a href="#blanc" data-act="white"><span>Blanc</span><b>VI</b></a>
+  </nav>
+
+  <main>
+
+    <!-- ─────────────── Prologue ─────────────── -->
+    <section id="top" class="hero" data-scene="title" aria-label="Prologue">
+      <h1 class="hero-fallback">BLOW</h1>
+      <p class="hero-sub" id="hero-sub"><em>une odyssée blanche</em></p>
+      <p class="hero-note hero-note--l mono">Erythroxylum coca<br>Lam., 1786</p>
+      <p class="hero-note hero-note--r mono">16°30′ S<br>68°09′ O</p>
+      <p class="hero-hint mono"><span>bouge</span><span>souffle</span><span>descends</span></p>
+      <div class="scroll-cue" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- ─────────────── I. La feuille ─────────────── -->
+    <section id="feuille" class="act" data-scene="leaf" aria-labelledby="t1">
+      <span class="numeral" aria-hidden="true">I</span>
+      <div class="col">
+        <p class="kicker mono reveal">Acte I — La feuille</p>
+        <h2 id="t1" class="title split">Avant la poudre, il y avait <em>une feuille</em>.</h2>
+        <p class="lead reveal">Sur le versant humide des Andes, dans les vallées chaudes des Yungas, pousse un arbuste discret aux feuilles ovales&nbsp;: <i>Erythroxylum coca</i>.</p>
+        <p class="reveal">Les peuples andins la mâchent depuis des millénaires — contre le froid, contre la faim, contre le souffle court des hauts plateaux. Les Incas la réservaient aux prêtres et aux souverains. Aujourd’hui encore, on en offre quelques feuilles à la Pachamama avant de prendre la route.</p>
+        <figure class="stat reveal">
+          <span class="stat-num" data-count="8000">8&nbsp;000</span>
+          <figcaption class="mono">ans — l’âge des plus anciennes traces de coca mâchée, retrouvées au nord du Pérou.</figcaption>
+        </figure>
+        <p class="pull reveal">La feuille n’est pas la poudre.<br>Il a fallu la chimie pour <em>trahir</em> une plante.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────── II. L'alchimie ─────────────── -->
+    <section id="alchimie" class="act" data-scene="crystal" aria-labelledby="t2">
+      <span class="numeral" aria-hidden="true">II</span>
+      <div class="col">
+        <p class="kicker mono reveal">Acte II — L’alchimie</p>
+        <h2 id="t2" class="title split">En 1860, la feuille devient <em>cristal</em>.</h2>
+        <p class="lead reveal">L’Europe découvre la plante, puis la dissèque. En quelques décennies, une feuille sacrée devient un produit de pharmacie — tonique, élixir, pastille pour la gorge.</p>
+        <ol class="timeline">
+          <li class="reveal"><time>1860</time><p>À Göttingen, le chimiste Albert Niemann isole l’alcaloïde de la feuille. Il le baptise <em>cocaïne</em>.</p></li>
+          <li class="reveal"><time>1863</time><p>À Paris, Angelo Mariani fait macérer la coca dans du vin de Bordeaux. Un pape le décore&nbsp;; écrivains et têtes couronnées en redemandent.</p></li>
+          <li class="reveal"><time>1884</time><p>Sigmund Freud publie <em>Über Coca</em>, un éloge. La même année, Carl Koller découvre qu’elle endort l’œil&nbsp;: naissance de l’anesthésie locale.</p></li>
+          <li class="reveal"><time>1886</time><p>À Atlanta, un pharmacien invente un sirop à la coca et à la noix de kola. La recette changera. Le nom, lui, restera.</p></li>
+          <li class="reveal"><time>1916</time><p>La France encadre les «&nbsp;substances vénéneuses&nbsp;». À Montmartre, on l’appelle déjà <em>la coco</em>.</p></li>
+          <li class="reveal"><time>1961</time><p>La Convention unique des Nations unies range la feuille parmi les stupéfiants — aux côtés de la poudre qu’elle n’est pas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─────────────── III. La fête ─────────────── -->
+    <section id="fete" class="act act--party" data-scene="party" aria-labelledby="t3">
+      <span class="numeral" aria-hidden="true">III</span>
+      <div class="col">
+        <p class="kicker mono reveal">Acte III — La fête</p>
+        <h2 id="t3" class="neon" data-text="la fête">la fête</h2>
+        <p class="lead reveal">Les années soixante-dix rallument la lumière. Les années quatre-vingt montent le son. La poudre change de costume&nbsp;: boîtes de nuit, salles de marché, toilettes en marbre.</p>
+        <div class="monitor reveal" aria-hidden="true">
+          <canvas data-ecg="party"></canvas>
+          <p class="monitor-tag mono">fréquence cardiaque</p>
+          <p class="bpm mono"><b id="bpm">82</b>bpm</p>
+        </div>
+        <p class="beats reveal">Le cœur s’emballe.<br>Les pupilles s’ouvrent.<br>Tout le monde est brillant&nbsp;—<br><strong>surtout toi.</strong></p>
+        <p class="reveal">Vingt minutes. Trente, peut-être.<br>Puis le reflet dans le miroir murmure&nbsp;:</p>
+        <p class="encore" aria-label="encore. encore. encore.">
+          <span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore</span><span aria-hidden="true">encore.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────── IV. La route ─────────────── -->
+    <section id="route" class="act" data-scene="route" aria-labelledby="t4">
+      <span class="numeral" aria-hidden="true">IV</span>
+      <div class="col">
+        <p class="kicker mono reveal">Acte IV — La route</p>
+        <h2 id="t4" class="title split">La neige ne tombe pas <em>du ciel</em>.</h2>
+        <p class="lead reveal">Elle descend des vallées andines, traverse la jungle, se cache dans des cargaisons de bananes, débarque à Anvers, à Rotterdam, au Havre. Chaque frontière multiplie son prix. Chaque kilomètre prélève son tribut.</p>
+        <div class="ticker reveal">
+          <p class="ticker-label mono">prix d’un kilo · <span id="ticker-stage">feuilles, Andes</span></p>
+          <p class="ticker-num"><span id="ticker">500</span><small>€</small></p>
+          <ol class="ladder">
+            <li data-v="500" data-label="feuilles, Andes"><span>Feuilles · Andes</span><b>≈ 500 €</b></li>
+            <li data-v="1500" data-label="laboratoire, jungle"><span>Labo · jungle</span><b>≈ 1 500 €</b></li>
+            <li data-v="4000" data-label="départ, port"><span>Port · départ</span><b>≈ 4 000 €</b></li>
+            <li data-v="35000" data-label="gros, Europe"><span>Gros · Europe</span><b>≈ 35 000 €</b></li>
+            <li data-v="70000" data-label="détail, la rue"><span>Détail · la rue</span><b>≈ 70 000 €</b></li>
+          </ol>
+          <p class="fine mono">ordres de grandeur · du champ à la rue&nbsp;: × 140</p>
+        </div>
+        <div class="stats">
+          <figure class="stat reveal">
+            <span class="stat-num" data-count="2757">2&nbsp;757</span>
+            <figcaption class="mono">tonnes produites en 2022 — record historique (ONUDC).</figcaption>
+          </figure>
+          <figure class="stat reveal">
+            <span class="stat-num" data-count="23" data-suffix=" M">23 M</span>
+            <figcaption class="mono">de consommateurs dans le monde, la même année (ONUDC).</figcaption>
+          </figure>
+        </div>
+        <p class="pull reveal">Le prix d’un gramme se paie ailleurs&nbsp;: en forêts rasées, en villes sous couvre-feu, en <em>noms qu’on ne lit jamais</em>.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────── V. La descente ─────────────── -->
+    <section id="descente" class="act act--fall" data-scene="fall" aria-labelledby="t5">
+      <span class="numeral" aria-hidden="true">V</span>
+      <div class="col">
+        <p class="kicker mono reveal">Acte V — La descente</p>
+        <h2 id="t5" class="title split">Puis le sol <em>revient</em>.</h2>
+        <p class="lead reveal">Ce que la poudre emprunte, le corps le rembourse — avec intérêts.</p>
+        <p class="fallwords" aria-label="insomnie, mâchoire serrée, nez qui saigne, paranoïa, cœur qui cogne, le manque, la dette, l’aube grise">
+          <span aria-hidden="true">insomnie</span>
+          <span aria-hidden="true">mâchoire serrée</span>
+          <span aria-hidden="true">nez qui saigne</span>
+          <span aria-hidden="true">paranoïa</span>
+          <span aria-hidden="true">cœur qui cogne</span>
+          <span aria-hidden="true">le manque</span>
+          <span aria-hidden="true">la dette</span>
+          <span aria-hidden="true">l’aube grise</span>
+        </p>
+        <div class="monitor monitor--fall reveal" aria-hidden="true">
+          <canvas data-ecg="fall"></canvas>
+          <p class="monitor-tag mono">rythme irrégulier</p>
+          <p class="bpm mono"><b id="bpm2">58</b>bpm</p>
+        </div>
+        <p class="reveal">Le cœur qui galopait trébuche. Les vaisseaux se serrent. La nuit ne finit pas&nbsp;: elle s’use, jusqu’à l’aube grise où il faut, encore, payer.</p>
+        <figure class="stat reveal">
+          <span class="stat-num" data-count="24" data-prefix="× ">× 24</span>
+          <figcaption class="mono">le risque d’infarctus dans l’heure qui suit la prise (<i>Circulation</i>, 1999).</figcaption>
+        </figure>
+        <p class="pull reveal">La neige tombe.<br>Elle ne <em>tient</em> pas.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────── VI. Blanc ─────────────── -->
+    <section id="blanc" class="act act--white" data-scene="white" aria-labelledby="t6">
+      <span class="numeral" aria-hidden="true">VI</span>
+      <div class="finale">
+        <p class="kicker mono reveal">Acte VI — Blanc</p>
+        <h2 id="t6" class="final split">Tout ce qui est blanc<br>n’est pas neige.</h2>
+        <p class="after reveal">La neige, elle, finit toujours par fondre.</p>
+      </div>
+      <footer class="colophon">
+        <p class="mono">Ceci est une œuvre, pas une invitation.</p>
+        <p class="help">Besoin d’en parler, pour toi ou pour quelqu’un d’autre&nbsp;? <strong>Drogues Info Service</strong> — <span class="mono nowrap">0 800 23 13 13</span>, appel gratuit et anonyme — <a href="https://www.drogues-info-service.fr" rel="noopener">drogues-info-service.fr</a></p>
+        <p class="sources">Sources&nbsp;: ONUDC, <i>Rapport mondial sur les drogues</i> 2024 · Dillehay et al., <i>Antiquity</i>, 2010 · Mittleman et al., <i>Circulation</i>, 1999.</p>
+        <p class="mono credits">BLOW · fait main · WebGL, Web Audio · 0 framework · 0 gramme</p>
+        <button class="again mono" type="button" data-again>↺ recommencer</button>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

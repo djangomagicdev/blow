@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#050506"/>
+  <defs>
+    <path id="arm" d="M0 -4V-23M0 -10l-6 -5M0 -10l6 -5M0 -17l-4 -4M0 -17l4 -4"/>
+  </defs>
+  <g transform="translate(32 32)" fill="none" stroke="#f2f0eb" stroke-width="2.6" stroke-linecap="round">
+    <use href="#arm"/>
+    <use href="#arm" transform="rotate(60)"/>
+    <use href="#arm" transform="rotate(120)"/>
+    <use href="#arm" transform="rotate(180)"/>
+    <use href="#arm" transform="rotate(240)"/>
+    <use href="#arm" transform="rotate(300)"/>
+  </g>
+</svg>
